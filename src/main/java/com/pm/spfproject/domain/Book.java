@@ -2,6 +2,7 @@ package com.pm.spfproject.domain;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
@@ -18,7 +19,7 @@ public class Book {
     @JoinTable(name = "author_book"
             ,joinColumns = @JoinColumn(name = "book_id"),
     inverseJoinColumns = @JoinColumn(name="auhtor_id"))
-    private Set<Author> authors;
+    private Set<Author> authors = new HashSet<>();
 
     @ManyToOne
     private Publisher publisher;
@@ -74,5 +75,13 @@ public class Book {
     @Override
     public int hashCode() {
         return Objects.hashCode(getTitle());
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 }
